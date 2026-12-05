@@ -1,8 +1,8 @@
-# GESTONX
+# Geston Hosting
 
 Plateforme d'hébergement de bots WhatsApp avec économie de pièces TX, boutique de panels Pterodactyl, boost de réseaux sociaux et déploiement automatisé.
 
-**En ligne :** [hosting.gestontech.online](https://hosting.gestontech.online)  
+**En ligne :** [x.geston.space](https://x.geston.space)  
 **Version :** 1.12.0
 
 ### Parler à notre bot
