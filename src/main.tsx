@@ -20,17 +20,8 @@ import { StrictMode, Component } from "react";
   };
 
   (function initThemeAndAccent() {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    // Theme is intentionally controlled by the phone/browser system setting.
-
-    const applyPhoneTheme = () => {
-      const dark = media.matches;
-      document.documentElement.classList.toggle("dark", dark);
-      document.documentElement.classList.toggle("light", !dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-    };
-    applyPhoneTheme();
-    media.addEventListener?.("change", applyPhoneTheme);
+    const theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.classList.add(theme);
 
     // Default site accent: green (never violet/purple)
     let accent = localStorage.getItem("accent") || "green";
@@ -89,3 +80,17 @@ import { StrictMode, Component } from "react";
       </ErrorBoundary>
     </StrictMode>
   );
+
+// XGeston : thème auto (clair/sombre téléphone) + couleur au clic
+const _m = matchMedia("(prefers-color-scheme: dark)");
+const _apply = () => document.documentElement.classList.toggle("dark", _m.matches);
+_apply(); _m.addEventListener("change", _apply);
+let _hue = 210;
+document.addEventListener("pointerdown", (e) => {
+  const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('button,a,[role=button],[class*="rounded-"]');
+  if (!el) return;
+  _hue = (_hue + 47) % 360;
+  el.style.setProperty("--x-c", String(_hue));
+  el.classList.add("x-colored");
+  document.documentElement.style.setProperty("--x-h", String(_hue));
+}, { passive: true });

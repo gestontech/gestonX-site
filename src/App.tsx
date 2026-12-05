@@ -18,7 +18,6 @@ import { ServicesBots } from "@/pages/ServicesBots";
 import { ServicesPanel } from "@/pages/ServicesPanel";
 import { MyBots } from "@/pages/MyBots";
 import { PurchasePanels } from "@/pages/PurchasePanels";
-import { SocialBoosting } from "@/pages/SocialBoosting";
 import { DeveloperApi } from "@/pages/DeveloperApi";
 import { MyPanels } from "@/pages/MyPanels";
 import { BotDeployPage } from "@/pages/BotDeployPage";
@@ -120,7 +119,7 @@ function AppRoutes() {
         <Route path="/mypanels" element={<ProtectedRoute><ServiceGate serviceKey="panels" serviceName="My Panels"><MyPanels /></ServiceGate></ProtectedRoute>} />
         <Route path="/services/panels/mypanels" element={<ProtectedRoute><ServiceGate serviceKey="panels" serviceName="My Panels"><MyPanels /></ServiceGate></ProtectedRoute>} />
         <Route path="/services/panels/purchasepanel" element={<ProtectedRoute><ServiceGate serviceKey="panels" serviceName="Panel Shop"><PurchasePanels /></ServiceGate></ProtectedRoute>} />
-        <Route path="/services/boosting" element={<ProtectedRoute><ServiceGate serviceKey="boost" serviceName="Social Media Boosting"><SocialBoosting /></ServiceGate></ProtectedRoute>} />
+        <Route path="/services/boosting" element={<Navigate to="/" replace />} />
         <Route path="/developers" element={<ProtectedRoute><DeveloperApi /></ProtectedRoute>} />
         <Route path="/features" element={<BotFeatures />} />
         <Route path="/botfeatures" element={<BotFeatures />} />
@@ -194,7 +193,7 @@ function MaintenanceGate({ children }: { children: ReactNode }) {
           </div>
           <h1 className="text-2xl font-bold mb-2">Under Maintenance</h1>
           <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-            GESTONX is temporarily down for maintenance. We'll be back shortly — please check again in a few minutes.
+            XGeston is temporarily down for maintenance. We'll be back shortly — please check again in a few minutes.
           </p>
           {user ? (
             <p className="text-xs text-muted-foreground">Logged in as <span className="text-foreground font-medium">{user.email}</span></p>
